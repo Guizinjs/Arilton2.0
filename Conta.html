@@ -1,0 +1,156 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arilton IA - Login</title>
+    <link rel="icon" type="image/png" href="imagem arilton.png">
+    <style>
+        /* ======= Estilo geral ======= */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(90deg, #0F4C5C, #1B2A32);
+            color: #fff;
+            
+            /* ESSENCIAL PARA COLAR O RODAPÉ */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ======= Cabeçalho ======= */
+        header {
+            background-color: #074F57;
+            padding: 15px 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6em;
+            color: #F0F7F4;
+        }
+
+        /* ======= ESTILOS DO FORMULÁRIO DE LOGIN ======= */
+
+        main {
+            /* ESSENCIAL PARA COLAR O RODAPÉ: Ocupa todo o espaço restante */
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background-color: #0A3C4A; 
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            width: 300px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            color: #3AAFA9;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #1B5E5E;
+            border-radius: 6px;
+            background-color: #1B2A32;
+            color: #fff;
+            box-sizing: border-box;
+            font-size: 16px;
+        } /* <--- A CHAVE DE FECHAMENTO ESTAVA FALTANDO AQUI! */
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0078ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .login-button:hover {
+            background-color: #005fcc;
+        }
+        
+        /* ======= ESTILOS DO RODAPÉ (FOOTER) ======= */
+        footer {
+            background-color: #053D43; /* Cor sólida */
+            padding: 20px 0;
+            text-align: center; /* Centraliza o texto */
+            color: #F0F7F4;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Arilton IA</h1>
+            </div>
+    </header>
+    <main>
+        <div class="login-box">
+            <h2>Conta Arilton</h2>
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required placeholder="Digite seu e-mail">
+            </div>
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" required placeholder="Digite sua senha">
+            </div>
+            <button class="login-button" onclick="fazerLogin()">Entrar</button>
+        </div>
+    </main>
+    <footer>
+        <p>Feito por <strong>Guilherme VM&copy;</strong></p>
+    </footer>
+    <script>
+        function fazerLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            // Simulação de login bem-sucedido (apenas verifica se os campos não estão vazios)
+            if (email.trim() !== "" && password.trim() !== "") {
+                alert("Login realizado com sucesso! Redirecionando...");
+                // Redireciona para o index.html
+                window.location.href = "index.html"; 
+            } else {
+                alert("Por favor, preencha o e-mail e a senha.");
+            }
+        }
+</script>
+</body>
+</html>

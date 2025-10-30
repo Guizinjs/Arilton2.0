@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arilton</title>
+    <link rel="icon" type="image/png" href="imagem arilton.png">
+</head>
+<style>
+    /* ======= Estilo geral ======= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(90deg, #0F4C5C, #1B2A32);
+    color: #fff;
+}
+
+/* ======= Cabeçalho ======= */
+header {
+  background-color: #074F57; /* Azul-esverdeado escuro */
+    padding: 15px 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Contêiner principal do cabeçalho */
+.container {
+    display: flex;
+  justify-content: space-between; /* título à esquerda, caixa à direita */
+    align-items: center;
+}
+
+/* ======= Título ======= */
+header h1 {
+    margin: 0;
+    font-size: 1.6em;
+    color: #F0F7F4;
+}
+
+/* ======= Caixa de navegação ======= */
+.menu-caixa {
+  background-color: rgba(15, 76, 92, 0.6); /* translúcido */
+    border: 2px solid #1B5E5E;
+    border-radius: 10px;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+}
+
+/* ======= Navegação ======= */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #F0F7F4;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+nav ul li a:hover {
+    background-color: #3AAFA9;
+    color: #073B3A;
+}
+main {
+    display: flexbox;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 30px;
+}
+footer {
+    background-color: #053D43; 
+    padding: 35px 0;
+    text-align: center;
+    color: #F0F7F4;
+    width: 100%;
+    /* Esta margem não é estritamente necessária se o flex: 1 no main funcionar, mas garante */
+    /* margin-top: auto; */ 
+}
+
+footer p {
+    /* É bom zerar a margem do parágrafo, pois margens grandes podem mover o texto */
+    margin: 0; 
+    font-size: 0.9em;
+}
+</style>
+<body>
+    <header>
+    <div class="container">
+        <h1>Arilton IA</h1>
+
+        <div class="menu-caixa">
+        <nav>
+            <ul>
+            <li><a href="Chat.html">Chat</a></li>
+            <li><a href="Conta.html">Conta</a></li>
+            </ul>
+        </nav>
+        </div>
+    </div>
+    </header>
+    
+    <main>
+        <h2>Bem-Vindo ao Arilton IA</h2>
+        <p>Seu assistente virtual</p>
+        <h3>Sobre a IA</h3>
+        <p>Arilton AI é uma inteligência artificial que vai auxiliar e ajudar essas pessoas a desenvolverem um estilo de vida mais saudável tanto psicologicamente quanto fisicamente e social.</p>
+        <img src="imagem arilton.png" alt="Imagem IA" width="400" height="400">
+    </main>
+    <footer>
+        <p>Feito por <Strong>Guilherme VM&copy;</Strong></p>
+    </footer>
+</body>
+</html>

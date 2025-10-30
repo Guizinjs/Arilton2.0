@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arilton IA - Chat</title>
+    <link rel="icon" type="image/png" href="imagem arilton.png">
+    <style>
+        /* ======= Estilo geral (Ajustado para o layout Header + Main) ======= */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            /* SEU BACKGROUND MANTIDO */
+            background: linear-gradient(90deg, #0F4C5C, #1B2A32);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Organiza Header e Main verticalmente */
+        }
+        /* ======= Cabeçalho (MANTIDO) ======= */
+        header {
+            background-color: #074F57;
+            padding: 15px 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            /* Ocupa a largura total e não interfere no chat-container */
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.6em;
+            color: #F0F7F4;
+        }
+        .menu-caixa {
+            background-color: rgba(15, 76, 92, 0.6);
+            border: 2px solid #1B5E5E;
+            border-radius: 10px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #F0F7F4;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        nav ul li a:hover {
+            background-color: #3AAFA9;
+            color: #073B3A;
+        }
+        /* ======= ESTILOS DO CHAT (AJUSTADOS PARA O LAYOUT GLOBAL) ======= */
+        
+        /* O chat-container agora é a tag MAIN, que deve ocupar o espaço restante e centralizar o conteúdo. */
+        .chat-container {
+            flex: 1; /* Faz com que ocupe todo o espaço vertical disponível */
+            display: flex;
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente */
+            padding: 20px;
+        }
+        .chat-box {
+            width: 600px;
+            height: 700px;
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        .chat-header {
+            background-color: #0078ff;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            /* Estilos para a barra de rolagem */
+            scrollbar-width: thin;
+            scrollbar-color: #444 #1e1e1e;
+        }
+        .message {
+            margin: 6px 0;
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 80%;
+            line-height: 1.4;
+            word-wrap: break-word;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .user {
+            background-color: #0078ff;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .bot {
+            background-color: #2a2a2a;
+            color: #f1f1f1;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #333;
+            background-color: #181818;
+        }
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 14px;
+            background: transparent;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+        .chat-input button {
+            background-color: #0078ff;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 15px;
+        }
+        .chat-input button:hover {
+            background-color: #005fcc;
+        }
+        footer {
+    background-color: #053D43; 
+    padding: 35px 0;
+    text-align: center;
+    color: #F0F7F4;
+    width: 100%;
+    /* Esta margem não é estritamente necessária se o flex: 1 no main funcionar, mas garante */
+    /* margin-top: auto; */ 
+}
+
+footer p {
+    /* É bom zerar a margem do parágrafo, pois margens grandes podem mover o texto */
+    margin: 0; 
+    font-size: 0.9em;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Arilton IA</h1>
+            <div class="menu-caixa">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Sobre a IA</a></li>
+                        <li><a href="Conta.html">Conta</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="chat-container">
+        <div class="chat-box">
+            <div class="chat-header">💬 Chat IA</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Digite uma mensagem..." />
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Feito por <Strong>Guilherme VM&copy;</Strong></p>
+    </footer>
+    <script>
+    const chatMessages = document.getElementById("chatMessages");
+    const userInput = document.getElementById("userInput");
+
+    // 🔑 API GRATUITA - Não precisa de chave
+    const API_DE_TESTE_URL = "https://api.chucknorris.io/jokes/random"; 
+
+function addMessage(text, sender) {
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message", sender);
+    messageDiv.textContent = text;
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return messageDiv; 
+}
+
+// 🧠 BANCO DE DADOS DE RESPOSTAS DE SAÚDE SIMULADAS
+function getSimulatedHealthResponse(text) {
+    const lowerText = text.toLowerCase();
+    if (lowerText.includes("ola")) {
+        return "Ola, como você esta?"
+    }
+    if (lowerText.includes("saudavel") || lowerText.includes("alimentaçao")) {
+        return "Para um estilo de vida mais saudável, eu recomendo focar em vegetais, proteínas magras e beber bastante água. Evite processados!";
+    }
+    if (lowerText.includes("ansiedade") || lowerText.includes("psicologica")) {
+        return "Se estiver sentindo ansiedade, tente a técnica de respiração 4-7-8: inspire por 4s, prenda por 7s, expire por 8s.";
+    }
+    if (lowerText.includes("exercicio") || lowerText.includes("fisico")) {
+        return "Eu sugiro que você comece com 30 minutos de caminhada por dia. É uma ótima base para a saúde física!";
+    }
+    if (lowerText.includes("dormir") || lowerText.includes("sono")) {
+        return "Tente evitar telas (celular, tablet) uma hora antes de dormir. A higiene do sono é crucial para o bem-estar psicológico.";
+    }
+    if (lowerText.includes("depressao")) {
+        return "Procure conversar com profissonais de saude e familiares de sua confiança eles saberam te ajudar a passar por esse momento dificil"
+    }
+    if (lowerText.includes("obrigado") || lowerText.includes("obrigada")) {
+        return "De nada, estarei aqui para de ajudar quando for necessário"
+    }
+    // Se não for uma das perguntas de saúde, retorna null
+    return null;
+}
+
+
+async function sendMessage() {
+    const text = userInput.value.trim();
+    if (text === "") return;
+
+    addMessage(text, "user");
+    userInput.value = "";
+    
+    const thinkingMessage = addMessage("Digitando...", "bot"); 
+    let finalAnswer = "";
+
+    // 1. Tenta a resposta SIMULADA (Inteligente e Gratuita)
+    const simulatedResponse = getSimulatedHealthResponse(text);
+
+    if (simulatedResponse) {
+        // Usa a resposta de saúde simulada
+        finalAnswer = simulatedResponse;
+    } else {
+        // 2. Se a pergunta for desconhecida, usa a API aleatória (Chuck Norris)
+        try {
+            const response = await fetch(API_DE_TESTE_URL, { method: "GET" });
+            const data = await response.json();
+            const apiFact = data.value || "Desculpe, não consegui encontrar uma resposta no momento.";
+            
+            // Combina a resposta aleatória com uma introdução genérica
+            finalAnswer = `Hmm, essa é complexa! Arilton IA diz: "${apiFact}"`;
+
+        } catch (error) {
+            finalAnswer = `❌ Erro de rede. Tente novamente.`;
+            console.error(error);
+        }
+    }
+    
+    // Remove "Digitando..." e exibe a resposta
+    chatMessages.removeChild(thinkingMessage); 
+    addMessage(finalAnswer, "bot");
+}
+
+
+// Função para permitir enviar mensagem com a tecla Enter (Mantenha esta)
+userInput.addEventListener("keypress", e => {
+    if (e.key === "Enter") sendMessage();
+});
+</script>
+</body>
+</html>
